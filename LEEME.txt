@@ -1,0 +1,14 @@
+PROYECTO: Hoja de Vida — Harold Nicolas Vinueza Sanchez
+=======================================================
+
+1. Descarga y descomprime el archivo ZIP.
+2. Abre la carpeta 'hoja-vida-harold-vinueza' en Visual Studio Code:
+   - Archivo > Abrir carpeta... (o en terminal: code hoja-vida-harold-vinueza)
+3. Abre 'index.html' en tu navegador (o usa la extensión Live Server en VS Code).
+4. Guarda tus imágenes dentro de la carpeta 'img/' y coloca sus rutas en el atributo src="" de cada etiqueta <img> en 'index.html':
+   - Slider principal (21:9): img/slider-1.jpg, img/slider-2.jpg
+   - Foto de perfil (1:1): img/perfil.jpg
+   - Panel institucional (4:3): img/panel-4x3.jpg
+   - Formación y portafolio (16:9): img/formacion-1.jpg, img/formacion-2.jpg, img/panel-16x9.jpg
+   - Red social / Historia (9:16): img/social-9x16.jpg
+   - Insignia / Detalle (1:1): img/panel-1x1.jpg
