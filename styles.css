@@ -372,6 +372,7 @@ a:hover {
 .hero-slide__content {
   position: absolute;
   inset: 0;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -480,6 +481,7 @@ a:hover {
   z-index: 2;
   width: 100%;
   height: 100%;
+  aspect-ratio: inherit;
   object-fit: cover;
   transition: transform var(--duration-slow) var(--ease-smooth);
 }
@@ -752,6 +754,146 @@ a:hover {
   margin: 0.5rem 0 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   BLOQUE: .social-hub & .social-tile (REDES SOCIALES ANIMADAS)
+   ========================================================================== */
+@keyframes socialFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.05);
+  }
+}
+
+.social-hub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.social-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-med) var(--ease-smooth), box-shadow var(--duration-med) var(--ease-smooth), border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.social-tile:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+
+.social-tile__icon-wrap {
+  flex: 0 0 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1.55rem;
+  transition: transform var(--duration-med) var(--ease-smooth), background-color var(--duration-fast) var(--ease-smooth), color var(--duration-fast) var(--ease-smooth);
+}
+
+.social-tile__icon {
+  animation: socialFloat 3.2s var(--ease-smooth) infinite;
+}
+
+.social-tile:hover .social-tile__icon-wrap {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.social-tile:hover .social-tile__icon {
+  animation-play-state: paused;
+}
+
+.social-tile__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-tile__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-base);
+  line-height: 1.25;
+}
+
+.social-tile__handle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-tile__arrow {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  transition: transform var(--duration-fast) var(--ease-smooth), color var(--duration-fast) var(--ease-smooth);
+}
+
+.social-tile:hover .social-tile__arrow {
+  transform: translate3d(3px, -3px, 0);
+  color: var(--color-primary);
+}
+
+/* Variantes por red social */
+.social-tile--whatsapp:hover {
+  border-color: #16a34a;
+}
+.social-tile--whatsapp .social-tile__icon-wrap {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.social-tile--facebook:hover {
+  border-color: #1d4ed8;
+}
+.social-tile--facebook .social-tile__icon-wrap {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.social-tile--instagram:hover {
+  border-color: #db2777;
+}
+.social-tile--instagram .social-tile__icon-wrap {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.social-tile--tiktok:hover {
+  border-color: var(--color-accent);
+}
+.social-tile--tiktok .social-tile__icon-wrap {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+@media (max-width: 720px) {
+  .social-hub {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-tile__icon {
+    animation: none;
+  }
 }
 
 /* Contacto */
